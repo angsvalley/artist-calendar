@@ -35,35 +35,27 @@
 
   #f-all:checked ~ .filters label[for="f-all"] { background:#1b1b20; color:#fff; border-color:#1b1b20; }
   #f-10cm:checked ~ .filters label[for="f-10cm"] { background:#fdf5f4; color:#9b2c20; border-color:#e89b90; }
-  #f-jy:checked ~ .filters label[for="f-jy"] { background:#fdf5f4; color:#9b2c20; border-color:#e89b90; }
   #f-db:checked ~ .filters label[for="f-db"] { background:#fef9ec; color:#92400e; border-color:#ebb86b; }
-  #f-ys:checked ~ .filters label[for="f-ys"] { background:#fef9ec; color:#92400e; border-color:#ebb86b; }
   #f-jr:checked ~ .filters label[for="f-jr"] { background:#f6f4fe; color:#4c1d95; border-color:#b297f0; }
   #f-ok:checked ~ .filters label[for="f-ok"] { background:#edfbf8; color:#115e59; border-color:#77cfc4; }
-  #f-yj:checked ~ .filters label[for="f-yj"] { background:#edfbf8; color:#115e59; border-color:#77cfc4; }
   #f-kw:checked ~ .filters label[for="f-kw"] { background:#f0f6fe; color:#1e40af; border-color:#8cb4f5; }
   #f-rp:checked ~ .filters label[for="f-rp"] { background:#fdf2f7; color:#9d174d; border-color:#f0a8c8; }
-  #f-bi:checked ~ .filters label[for="f-bi"] { background:#fdf2f7; color:#9d174d; border-color:#f0a8c8; }
   #f-uh:checked ~ .filters label[for="f-uh"] { background:#f4f9ef; color:#3f6212; border-color:#b6d78f; }
 
-  #f-10cm:checked ~ .months .ev:not(.a-10cm),
-  #f-jy:checked   ~ .months .ev:not(.a-jy),
-  #f-db:checked   ~ .months .ev:not(.a-db),
-  #f-ys:checked   ~ .months .ev:not(.a-ys),
+  /* 8개 필터 — 팀과 멤버를 한 알약으로 묶어 두 마킹 클래스가 모두 남는다 */
+  #f-10cm:checked ~ .months .ev:not(.a-10cm):not(.a-jy),
+  #f-db:checked   ~ .months .ev:not(.a-db):not(.a-ys),
   #f-jr:checked   ~ .months .ev:not(.a-jr),
-  #f-ok:checked   ~ .months .ev:not(.a-ok),
-  #f-yj:checked   ~ .months .ev:not(.a-yj),
+  #f-ok:checked   ~ .months .ev:not(.a-ok):not(.a-yj),
   #f-kw:checked   ~ .months .ev:not(.a-kw),
-  #f-rp:checked   ~ .months .ev:not(.a-rp),
-  #f-bi:checked   ~ .months .ev:not(.a-bi),
+  #f-rp:checked   ~ .months .ev:not(.a-rp):not(.a-bi),
   #f-uh:checked   ~ .months .ev:not(.a-uh) { display:none; }
 
   /* 확정 일정이 없는 아티스트 필터 안내 */
   .fempty { display:none; font-size:12px; color:var(--muted); background:#f8f8fb;
     border:1px dashed var(--line-strong); border-radius:10px; padding:9px 11px;
     margin:0 0 12px; line-height:1.55; word-break:keep-all; }
-  #f-bi:checked ~ .fempty-bi, #f-uh:checked ~ .fempty-uh,
-  #f-jy:checked ~ .fempty-jy, #f-ys:checked ~ .fempty-ys, #f-yj:checked ~ .fempty-yj { display:block; }
+  #f-uh:checked ~ .fempty-uh { display:block; }
 
   .jump { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
   .jump a { font-size:12px; font-weight:600; padding:5px 11px; border-radius:8px;
@@ -205,29 +197,21 @@
 
   <input class="f-radio" type="radio" name="af" id="f-all" checked>
   <input class="f-radio" type="radio" name="af" id="f-10cm">
-  <input class="f-radio" type="radio" name="af" id="f-jy">
   <input class="f-radio" type="radio" name="af" id="f-db">
-  <input class="f-radio" type="radio" name="af" id="f-ys">
   <input class="f-radio" type="radio" name="af" id="f-jr">
   <input class="f-radio" type="radio" name="af" id="f-ok">
-  <input class="f-radio" type="radio" name="af" id="f-yj">
   <input class="f-radio" type="radio" name="af" id="f-kw">
   <input class="f-radio" type="radio" name="af" id="f-rp">
-  <input class="f-radio" type="radio" name="af" id="f-bi">
   <input class="f-radio" type="radio" name="af" id="f-uh">
 
   <div class="filters">
     <label class="pill" for="f-all"><span class="dot" style="background:#8d8d99"></span>전체</label>
-    <label class="pill" for="f-10cm"><span class="dot" style="background:#d94f3d"></span>10CM ★</label>
-    <label class="pill" for="f-jy"><span class="dot" style="background:#d94f3d"></span>권정열</label>
-    <label class="pill" for="f-db"><span class="dot" style="background:#d97706"></span>데이브레이크</label>
-    <label class="pill" for="f-ys"><span class="dot" style="background:#d97706"></span>이원석</label>
+    <label class="pill" for="f-10cm"><span class="dot" style="background:#d94f3d"></span>10CM·권정열 ★</label>
+    <label class="pill" for="f-db"><span class="dot" style="background:#d97706"></span>데이브레이크·이원석</label>
     <label class="pill" for="f-jr"><span class="dot" style="background:#6d28d9"></span>자우림</label>
-    <label class="pill" for="f-ok"><span class="dot" style="background:#0d9488"></span>옥상달빛</label>
-    <label class="pill" for="f-yj"><span class="dot" style="background:#0d9488"></span>김윤주</label>
+    <label class="pill" for="f-ok"><span class="dot" style="background:#0d9488"></span>옥상달빛·김윤주</label>
     <label class="pill" for="f-kw"><span class="dot" style="background:#2563eb"></span>케이윌</label>
-    <label class="pill" for="f-rp"><span class="dot" style="background:#db2777"></span>로맨틱펀치</label>
-    <label class="pill" for="f-bi"><span class="dot" style="background:#db2777"></span>배인혁</label>
+    <label class="pill" for="f-rp"><span class="dot" style="background:#db2777"></span>로맨틱펀치·배인혁</label>
     <label class="pill" for="f-uh"><span class="dot" style="background:#65a30d"></span>우주히피</label>
   </div>
 
@@ -248,12 +232,7 @@
     </div>
   </div>
 
-  <p class="fempty fempty-bi">배인혁 · 2026년 12월–2027년 1월에 확정된 공연이 아직 없어요. 솔로 시리즈 〈열두달〉은 살롱문보우에서 열리고, 다음 회차는 인스타그램(@bainnyork)에 먼저 올라와요.</p>
   <p class="fempty fempty-uh">우주히피 · 2026년 12월–2027년 1월에 확정된 공연이 아직 없어요. ‘THE 8PM’ 시리즈(vol.40은 11월 28일)가 인스타그램(@cosmoshippie)에 먼저 올라와요.</p>
-  <p class="fempty fempty-jy">권정열 · 10CM이 권정열 1인 체제라 10CM 일정이 곧 권정열 일정이에요. 그래서 이 필터에는 10CM 공연(12/5 진주재즈 · 12/12 서울시향 · 12/18 삼척 Winter Live · 12/27 SNMF 수원)이 같이 보여요. MBC 〈놀면 뭐하니?〉 ‘95 서울가요제’에 ‘중경삼림’으로 나가고 있고, 본선은 11월 26일 녹화했어요 — 방영 회차는 아직 공지 전이에요.</p>
-  <p class="fempty fempty-ys">이원석 · 확정된 단독 공연은 아직 없어요. 매주 수요일 밤 9시 MBC FM4U 〈김이나의 별이 빛나는 밤에〉 ‘영업합니다 시즌4’ 코너에 고정 출연 중이고, 데이브레이크 공연(12/12·13 WINTER CITY, 12/20 히어로 락)도 이 필터에 같이 보여요.</p>
-  <p class="fempty fempty-yj">김윤주 · 11월 30일부터 MBC FM4U 〈정오의 희망곡〉(낮 12–2시) 스페셜 DJ로 진행 중이에요. 12월 2일(수)엔 레드벨벳 웬디가 게스트로 나와요. 옥상달빛 공연(12/11–13 수고했어 올해도)도 이 필터에 같이 보여요.</p>
-
   <div class="months">
     <section class="month-sec" id="m-dec">
 <div class="mhead"><h2>2026년 12월</h2></div>
