@@ -39,12 +39,24 @@
   #f-jr:checked ~ .filters label[for="f-jr"] { background:#f6f4fe; color:#4c1d95; border-color:#b297f0; }
   #f-ok:checked ~ .filters label[for="f-ok"] { background:#edfbf8; color:#115e59; border-color:#77cfc4; }
   #f-kw:checked ~ .filters label[for="f-kw"] { background:#f0f6fe; color:#1e40af; border-color:#8cb4f5; }
+  #f-rp:checked ~ .filters label[for="f-rp"] { background:#fdf2f7; color:#9d174d; border-color:#f0a8c8; }
+  #f-bi:checked ~ .filters label[for="f-bi"] { background:#f3f5fc; color:#3730a3; border-color:#a5b0ee; }
+  #f-uh:checked ~ .filters label[for="f-uh"] { background:#f4f9ef; color:#3f6212; border-color:#b6d78f; }
 
   #f-10cm:checked ~ .months .ev:not(.a-10cm),
   #f-db:checked   ~ .months .ev:not(.a-db),
   #f-jr:checked   ~ .months .ev:not(.a-jr),
   #f-ok:checked   ~ .months .ev:not(.a-ok),
-  #f-kw:checked   ~ .months .ev:not(.a-kw) { display:none; }
+  #f-kw:checked   ~ .months .ev:not(.a-kw),
+  #f-rp:checked   ~ .months .ev:not(.a-rp),
+  #f-bi:checked   ~ .months .ev:not(.a-bi),
+  #f-uh:checked   ~ .months .ev:not(.a-uh) { display:none; }
+
+  /* 확정 일정이 없는 아티스트 필터 안내 */
+  .fempty { display:none; font-size:12px; color:var(--muted); background:#f8f8fb;
+    border:1px dashed var(--line-strong); border-radius:10px; padding:9px 11px;
+    margin:0 0 12px; line-height:1.55; word-break:keep-all; }
+  #f-bi:checked ~ .fempty-bi, #f-uh:checked ~ .fempty-uh { display:block; }
 
   .jump { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
   .jump a { font-size:12px; font-weight:600; padding:5px 11px; border-radius:8px;
@@ -91,6 +103,9 @@
   .a-jr   { background:#f6f4fe; color:#5b21b6; }
   .a-ok   { background:#edfbf8; color:#0f766e; }
   .a-kw   { background:#f0f6fe; color:#1d4ed8; }
+  .a-rp   { background:#fdf2f7; color:#9d174d; }
+  .a-bi   { background:#f3f5fc; color:#3730a3; }
+  .a-uh   { background:#f4f9ef; color:#3f6212; }
 
   /* pure CSS :target modal */
   .modal { display:none; position:fixed; inset:0; z-index:99; align-items:flex-end; justify-content:center; }
@@ -184,6 +199,9 @@
   <input class="f-radio" type="radio" name="af" id="f-jr">
   <input class="f-radio" type="radio" name="af" id="f-ok">
   <input class="f-radio" type="radio" name="af" id="f-kw">
+  <input class="f-radio" type="radio" name="af" id="f-rp">
+  <input class="f-radio" type="radio" name="af" id="f-bi">
+  <input class="f-radio" type="radio" name="af" id="f-uh">
 
   <div class="filters">
     <label class="pill" for="f-all"><span class="dot" style="background:#8d8d99"></span>전체</label>
@@ -192,6 +210,9 @@
     <label class="pill" for="f-jr"><span class="dot" style="background:#6d28d9"></span>자우림</label>
     <label class="pill" for="f-ok"><span class="dot" style="background:#0d9488"></span>옥상달빛</label>
     <label class="pill" for="f-kw"><span class="dot" style="background:#2563eb"></span>케이윌</label>
+    <label class="pill" for="f-rp"><span class="dot" style="background:#db2777"></span>로맨틱펀치</label>
+    <label class="pill" for="f-bi"><span class="dot" style="background:#4f46e5"></span>배인혁</label>
+    <label class="pill" for="f-uh"><span class="dot" style="background:#65a30d"></span>우주히피</label>
   </div>
 
   <div class="jump">
@@ -199,7 +220,7 @@
     <a href="#m-jan">2027년 1월</a>
     <div class="evt-slot">
       <!-- ARTIST_EVENT_ALERTS_START ─────────────────────────────────────────────
-           아티스트(10CM·데이브레이크·자우림·옥상달빛·케이윌) 관련 초대권/이벤트 알림 자리.
+           아티스트(10CM·데이브레이크·자우림·옥상달빛·케이윌·로맨틱펀치·배인혁·우주히피) 관련 초대권/이벤트 알림 자리.
            · 진행 중인 알림이 없으면 아래 .evt-empty 배지만 그대로 둔다.
            · 알림이 생기면 배지를 지우고 pill 을 넣는다. 상세는 페이지 맨 아래
              ARTIST_EVENT_MODALS 영역의 :target 모달로 연결한다.
@@ -210,6 +231,9 @@
       <!-- ARTIST_EVENT_ALERTS_END -->
     </div>
   </div>
+
+  <p class="fempty fempty-bi">배인혁 · 2026년 12월–2027년 1월에 확정된 공연이 아직 없어요. 솔로 시리즈 〈열두달〉은 살롱문보우에서 열리고, 다음 회차는 인스타그램(@bainnyork)에 먼저 올라와요.</p>
+  <p class="fempty fempty-uh">우주히피 · 2026년 12월–2027년 1월에 확정된 공연이 아직 없어요. ‘THE 8PM’ 시리즈(vol.40은 11월 28일)가 인스타그램(@cosmoshippie)에 먼저 올라와요.</p>
 
   <div class="months">
     <section class="month-sec" id="m-dec">
@@ -231,6 +255,7 @@
 </div>
 <div class="cell sat"><span class="num">5</span>
 <div class="badges">
+<a class="ev a-rp" href="#ev-rp-1205"><span class="l1">로맨틱펀치</span><span class="l2">로드페스트7 · 홍대</span></a>
 <a class="ev a-10cm" href="#ev-10-1205"><span class="l1">10CM</span><span class="l2">진주재즈페스티벌</span></a>
 </div>
 </div>
@@ -286,6 +311,7 @@
 <div class="cell sun"><span class="num">20</span>
 <div class="badges">
 <a class="ev a-db" href="#ev-db-1220"><span class="l1">데이브레이크</span><span class="l2">히어로 락 · 인천</span></a>
+<a class="ev a-rp" href="#ev-rp-1220"><span class="l1">로맨틱펀치</span><span class="l2">히어로 락 · 인천</span></a>
 <a class="ev a-jr" href="#ev-jr-1220"><span class="l1">자우림</span><span class="l2">MIDNIGHT EXPRESS 서울</span></a>
 </div>
 </div>
@@ -693,6 +719,32 @@
     <dl class="detail"><div><dt>일시</dt><dd>2027년 1월 9일 (토) 18:00</dd></div><div><dt>장소</dt><dd>엑스코 오디토리움<span class="small">대구 북구 유통단지로 87</span></dd></div><div><dt>출연</dt><dd>자우림</dd></div><div><dt>티켓</dt><dd>SR석 154,000원 · R석 143,000원</dd></div><div><dt>관람</dt><dd>120분 · 만 8세 이상</dd></div><div><dt>예매</dt><dd>NOL 티켓 (단독판매) · 문의 1544-1555</dd></div></dl>
     <p class="note">전국투어의 마지막 공연이에요.</p>
     <a class="cta" href="https://nol.yanolja.com/ticket/places/26001342/products/26015499" target="_blank" rel="noopener noreferrer">NOL 티켓에서 보기 ↗</a>
+  </div>
+</div>
+
+<div class="modal" id="ev-rp-1205">
+  <a class="backdrop" href="#close" aria-label="닫기"></a>
+  <div class="sheet">
+    <div class="sh-top">
+      <span class="chip a-rp"><span class="d"></span>로맨틱펀치</span>
+      <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+    </div>
+    <h3 class="sh-title">RODFEST7 — 디아블로 · 로맨틱펀치 외 3팀</h3>
+    <dl class="detail"><div><dt>일시</dt><dd>2026년 12월 5일 (토) 17:00</dd></div><div><dt>장소</dt><dd>롤링홀<span class="small">서울 마포구 어울마당로 35 신보빌딩 지하 1층 (서교동)</span></dd></div><div><dt>출연</dt><dd>디아블로 · 로맨틱펀치 · 갤럭시익스프레스 · 아시안체어샷 · 크랙샷</dd></div><div><dt>티켓</dt><dd>예매 33,000원 · 현장 44,000원</dd></div><div><dt>예매</dt><dd>멜론티켓 (11월 9일 20:00 오픈) · 문의 02-313-7777</dd></div></dl>
+    <p class="note">헤비메탈 밴드 디아블로가 여는 ‘로드페스트’ 일곱 번째 무대예요. 다섯 팀이 한자리에 서고, 로맨틱펀치 무대 시각은 타임테이블이 나와야 확인할 수 있어요.</p>
+    <a class="cta" href="https://www.indiego.co.kr/events/1802-rodfest7" target="_blank" rel="noopener noreferrer">공연 정보 보기 ↗</a>
+  </div>
+</div><div class="modal" id="ev-rp-1220">
+  <a class="backdrop" href="#close" aria-label="닫기"></a>
+  <div class="sheet">
+    <div class="sh-top">
+      <span class="chip a-rp"><span class="d"></span>로맨틱펀치</span>
+      <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+    </div>
+    <h3 class="sh-title">2026 히어로 락 페스티벌 – 인천 (DAY 3)</h3>
+    <dl class="detail"><div><dt>일시</dt><dd>2026년 12월 20일 (일) · 행사 10:30 시작</dd></div><div><dt>장소</dt><dd>송도컨벤시아<span class="small">인천 연수구 센트럴로 123</span></dd></div><div><dt>출연</dt><dd>국카스텐 · 데이브레이크 · 로맨틱펀치 · 터치드 · QWER · 소란 등 12팀</dd></div><div><dt>티켓</dt><dd>1일권 77,000원 · 2일권 119,000원 · 3일권 129,000원<span class="small">얼리버드 3일권 99,000원</span></dd></div><div><dt>관람</dt><dd>실내 비지정석 스탠딩 · 전체 관람가</dd></div><div><dt>예매</dt><dd>페스티벌 공식 예매처 (1일권·2일권·3일권)</dd></div></dl>
+    <p class="note">12월 18–20일 사흘 중 마지막 날 라인업에 로맨틱펀치가 들어 있어요. 같은 날 데이브레이크도 서고, 로맨틱펀치 무대 시각은 최종 타임테이블이 나와야 확인할 수 있어요.</p>
+    <a class="cta" href="https://www.livedot.co.kr/event/ld-herorock-incheon-2026" target="_blank" rel="noopener noreferrer">페스티벌 정보 보기 ↗</a>
   </div>
 </div>
 
