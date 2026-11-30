@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>공연 달력 · 초대권 · 출판 브리핑</title>
+<title>공연 달력 · 출판 브리핑</title>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,9 +46,19 @@
   #f-ok:checked   ~ .months .ev:not(.a-ok),
   #f-kw:checked   ~ .months .ev:not(.a-kw) { display:none; }
 
-  .jump { display:flex; gap:8px; margin:6px 0 14px; }
+  .jump { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
   .jump a { font-size:12px; font-weight:600; padding:5px 11px; border-radius:8px;
     background:var(--card); border:1px solid var(--line-strong); color:var(--text); }
+
+  /* 아티스트 초대·이벤트 알림 슬롯 (월 이동 줄 오른쪽) */
+  .evt-slot { margin-left:auto; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+  .evt-empty { font-size:11.5px; font-weight:600; color:var(--muted); background:#f2f2f6;
+    border:1px dashed var(--line-strong); border-radius:999px; padding:4px 10px; white-space:nowrap; }
+  .evt-pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700;
+    color:#8a3b12; background:#fff5ec; border:1px solid #f0c9a8; border-radius:999px;
+    padding:5px 11px; max-width:100%; }
+  .evt-pill .evt-due { font-size:11px; font-weight:700; color:#a81d5c; white-space:nowrap; }
+  .evt-pill.is-new { box-shadow:0 0 0 3px rgba(217,119,6,.12); }
 
   .month-sec { margin-bottom:22px; }
   .mhead h2 { font-size:16px; font-weight:800; margin:0 0 8px; letter-spacing:-.01em; }
@@ -107,53 +117,29 @@
   .cta { display:block; text-align:center; background:#1b1b20; color:#fff; font-size:14px; font-weight:700;
     padding:12px; border-radius:12px; }
 
-  /* ── 3탭 (순수 CSS 라디오 탭) ────────────────────────────── */
+  /* ── 2탭 (순수 CSS 라디오 탭) ────────────────────────────── */
   input.t-radio { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
   .tabwrap { position:sticky; top:0; z-index:40; margin:0 -12px 12px; padding:10px 12px 9px;
     background:rgba(246,246,248,.95); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-  .tabbar { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; background:#e8e7ee;
+  .tabbar { display:grid; grid-template-columns:repeat(2,1fr); gap:3px; background:#e8e7ee;
     border:1px solid #e0dfe8; border-radius:14px; padding:3px; }
   .tabbar label { display:flex; align-items:center; justify-content:center; gap:5px;
     padding:9px 3px; border-radius:11px; font-size:12.5px; font-weight:700; color:var(--muted);
     letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
     transition:background .16s ease, color .16s ease, box-shadow .16s ease; }
   .tabbar .ti { font-size:13px; line-height:1; }
-  #tab-cal:checked    ~ .tabwrap label[for="tab-cal"],
-  #tab-invite:checked ~ .tabwrap label[for="tab-invite"],
-  #tab-book:checked   ~ .tabwrap label[for="tab-book"] {
+  #tab-cal:checked  ~ .tabwrap label[for="tab-cal"],
+  #tab-book:checked ~ .tabwrap label[for="tab-book"] {
     background:var(--card); color:var(--text); box-shadow:0 1px 4px rgba(20,20,30,.10); }
 
   .tab-panel { display:none; }
-  #tab-cal:checked    ~ #panel-cal,
-  #tab-invite:checked ~ #panel-invite,
-  #tab-book:checked   ~ #panel-book { display:block; }
+  #tab-cal:checked  ~ #panel-cal,
+  #tab-book:checked ~ #panel-book { display:block; }
 
   .phint { font-size:12px; color:var(--muted); margin:0 0 2px; }
   .phead { margin:2px 0 13px; }
   .phead h2 { font-size:16.5px; font-weight:800; margin:0 0 3px; letter-spacing:-.01em; }
   .phead p { font-size:12px; color:var(--muted); margin:0; }
-
-  /* 초대권 카드 */
-  .icard { background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:14px 14px 13px; margin-bottom:10px; box-shadow:0 1px 2px rgba(20,20,30,.03); }
-  .itop { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-  .tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; letter-spacing:-.01em; }
-  .t-mus  { background:#fdeef4; color:#a81d5c; }
-  .t-play { background:#f2effe; color:#5b21b6; }
-  .t-mov  { background:#eaf2fe; color:#1d4ed8; }
-  .src { font-size:11.5px; color:var(--muted); font-weight:600; }
-  .icard h3 { font-size:14.5px; font-weight:800; margin:0 0 7px; line-height:1.35; letter-spacing:-.01em; }
-  .due { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:#1b1b20;
-    background:#f5f5f9; border:1px solid var(--line); padding:3px 9px; border-radius:8px; margin:0 0 9px; }
-  .facts { list-style:none; margin:0 0 11px; padding:0; }
-  .facts li { display:grid; grid-template-columns:44px 1fr; gap:8px; font-size:12.5px;
-    padding:5px 0; border-top:1px dashed var(--line); line-height:1.45; }
-  .facts li:first-child { border-top:0; padding-top:2px; }
-  .facts .k { color:var(--muted); font-weight:700; font-size:11.5px; padding-top:1px; }
-  .facts .v { color:var(--text); font-weight:500; word-break:keep-all; }
-  .cta2 { display:flex; align-items:center; justify-content:center; gap:6px; background:#f4f4f8;
-    border:1px solid var(--line-strong); color:var(--text); font-size:12.5px; font-weight:700;
-    padding:10px; border-radius:11px; }
 
   /* 출판·북디자인 카드 */
   .bcard { background:var(--card); border:1px solid var(--line); border-radius:16px;
@@ -174,18 +160,16 @@
 <body>
 <div class="wrap" id="close">
   <header class="top">
-    <h1>🎭 공연 · 초대권 · 출판 브리핑</h1>
+    <h1>🎭 공연 · 출판 브리핑</h1>
     <p class="sub">탭을 눌러 오가요 · 2026.12.01 기준</p>
   </header>
 
   <input class="t-radio" type="radio" name="main-tab" id="tab-cal" checked>
-  <input class="t-radio" type="radio" name="main-tab" id="tab-invite">
   <input class="t-radio" type="radio" name="main-tab" id="tab-book">
 
   <div class="tabwrap">
     <nav class="tabbar">
       <label for="tab-cal"><span class="ti">📅</span>공연 달력</label>
-      <label for="tab-invite"><span class="ti">🎟️</span>초대권</label>
       <label for="tab-book"><span class="ti">📚</span>출판·북디자인</label>
     </nav>
   </div>
@@ -212,6 +196,18 @@
   <div class="jump">
     <a href="#m-dec">2026년 12월</a>
     <a href="#m-jan">2027년 1월</a>
+    <div class="evt-slot">
+      <!-- ARTIST_EVENT_ALERTS_START ─────────────────────────────────────────────
+           아티스트(10CM·데이브레이크·자우림·옥상달빛·케이윌) 관련 초대권/이벤트 알림 자리.
+           · 진행 중인 알림이 없으면 아래 .evt-empty 배지만 그대로 둔다.
+           · 알림이 생기면 배지를 지우고 pill 을 넣는다. 상세는 페이지 맨 아래
+             ARTIST_EVENT_MODALS 영역의 :target 모달로 연결한다.
+             <a class="evt-pill is-new" href="#evt-10cm-1215"><span>🔔</span>10CM 팬사인회 초대<span class="evt-due">~12/8</span></a>
+           · 마감이 지나면 pill 을 지우고, 알림이 하나도 없으면 .evt-empty 로 되돌린다.
+      ─────────────────────────────────────────────────────────────────────── -->
+      <span class="evt-empty">🔔 아티스트 초대·이벤트 0건</span>
+      <!-- ARTIST_EVENT_ALERTS_END -->
+    </div>
   </div>
 
   <div class="months">
@@ -408,77 +404,6 @@
 <div class="cell out"></div>
 </div></section>
   </div>
-  </section>
-
-  <section class="tab-panel" id="panel-invite">
-    <div class="phead">
-      <h2>🎟️ 지금 열려 있는 초대권</h2>
-      <p>마감이 빠른 순 · 2026.12.01 기준</p>
-    </div>
-
-    <article class="icard">
-      <div class="itop"><span class="tag t-mus">뮤지컬</span><span class="src">@archive__theatre</span></div>
-      <h3>《가장 보편의 환상》 초대권</h3>
-      <div class="due">⏳ ~12/5 (토) 15:00 마감</div>
-      <ul class="facts">
-        <li><span class="k">초대</span><span class="v">7명 · 1인 2매 (R·S석 랜덤)</span></li>
-        <li><span class="k">회차</span><span class="v">12/10(목) 19:30 · 12/11(금) 14:30·19:30 · 12/12(토) 14:00·18:30 · 12/13(일) 15:00 중 선택</span></li>
-        <li><span class="k">응모</span><span class="v">계정 팔로우 + 좋아요 + 원하는 회차 댓글</span></li>
-      </ul>
-      <a class="cta2" href="https://www.instagram.com/p/DgXCFa_mpvY/" target="_blank" rel="noopener noreferrer">인스타그램 게시물 열기 ↗</a>
-    </article>
-
-    <article class="icard">
-      <div class="itop"><span class="tag t-play">뮤지컬·연극</span><span class="src">문화포털</span></div>
-      <h3>문화초대이벤트 · 대학로 공연 4편</h3>
-      <div class="due">⏳ ~12/6 – 12/14 마감</div>
-      <ul class="facts">
-        <li><span class="k">쇼머고</span><span class="v">뮤지컬 《쇼 머스트 고 온 in 대학로》 ~12/14 · 12/22·23 19:30 · 5쌍(1인 2매)</span></li>
-        <li><span class="k">연극</span><span class="v">《엄마와 행성을 자전하는 여자들의 기록》 ~12/13 · 12/22 19:30 · 10쌍(1인 2매)</span></li>
-        <li><span class="k">연모</span><span class="v">음악 사극 《연모》 ~12/10 · 12/20 12:00·12/27 15:00 · 회차별 5쌍</span></li>
-        <li><span class="k">연극</span><span class="v">《멜로드라마 열차》 ~12/6 · 12/14 19:30 · 10쌍(1인 2매)</span></li>
-        <li><span class="k">응모</span><span class="v">문화포털 로그인 후 각 이벤트 ‘응모하기’</span></li>
-      </ul>
-      <a class="cta2" href="https://www.culture.go.kr/portal/cltBnf/cltInvEvt/list.do?menuNo=200106" target="_blank" rel="noopener noreferrer">문화포털 이벤트 목록 열기 ↗</a>
-    </article>
-
-    <article class="icard">
-      <div class="itop"><span class="tag t-mov">영화</span><span class="src">@focuspic.kr</span></div>
-      <h3>《파더랜드》 시사회 초대권</h3>
-      <div class="due">⏳ ~12/8 (화) 마감</div>
-      <ul class="facts">
-        <li><span class="k">초대</span><span class="v">5명 · 1인 2석 (당첨자 12/9 DM 발표)</span></li>
-        <li><span class="k">일시</span><span class="v">12/14(월) 19:30 · CGV 용산아이파크몰</span></li>
-        <li><span class="k">응모</span><span class="v">계정 팔로우 + 기대평 댓글</span></li>
-      </ul>
-      <a class="cta2" href="https://www.instagram.com/p/DgXTqhyj8LB/" target="_blank" rel="noopener noreferrer">인스타그램 게시물 열기 ↗</a>
-    </article>
-
-    <article class="icard">
-      <div class="itop"><span class="tag t-mov">영화</span><span class="src">CJ ONE</span></div>
-      <h3>〈어벤져스: 둠스데이〉 내한 그린카펫 · VIP 상영회</h3>
-      <div class="due">⏳ ~12/10 (목) 응모 마감</div>
-      <ul class="facts">
-        <li><span class="k">그린카펫</span><span class="v">12/8(화) 장충체육관 · 회원 300명 초청 (추첨 150명에게 영화예매권 1인 2매)</span></li>
-        <li><span class="k">VIP 상영</span><span class="v">12/17(목) 19:00 · 전국 9개 CGV · VIP 1,000명 + 동반 1명</span></li>
-        <li><span class="k">응모</span><span class="v">CJ ONE 앱에서 2027년 1분기 예상 등급 확인 후 응모, 원하는 극장 선택</span></li>
-      </ul>
-      <a class="cta2" href="https://www.financialpost.co.kr/news/articleView.html?idxno=303625" target="_blank" rel="noopener noreferrer">자세한 내용 보기 ↗</a>
-    </article>
-
-    <article class="icard">
-      <div class="itop"><span class="tag t-mus">뮤지컬</span><span class="src">@2021_an_na · X 나눔</span></div>
-      <h3>《앨런튜링》 S석 초대권 · 50% 할인권 나눔</h3>
-      <div class="due">🗓 12/31 회차까지</div>
-      <ul class="facts">
-        <li><span class="k">나눔</span><span class="v">HJ컬쳐 S석 초대권, 전석 50% 할인권</span></li>
-        <li><span class="k">방법</span><span class="v">원하는 회차·자리를 멘션 + 마음(좋아요)</span></li>
-        <li><span class="k">참고</span><span class="v">개인 나눔이에요. 예매 후 내역서를 받는 방식이에요.</span></li>
-      </ul>
-      <a class="cta2" href="https://x.com/2021_an_na/status/2127400406204793100" target="_blank" rel="noopener noreferrer">X 게시물 열기 ↗</a>
-    </article>
-
-    <p class="foot">마감 시각과 회차는 주최 측 사정으로 바뀔 수 있어요. 응모 전에 게시물 공지를 한 번 더 확인해 주세요.</p>
   </section>
 
   <section class="tab-panel" id="panel-book">
@@ -769,5 +694,24 @@
     <a class="cta" href="https://nol.yanolja.com/ticket/places/26001342/products/26015499" target="_blank" rel="noopener noreferrer">NOL 티켓에서 보기 ↗</a>
   </div>
 </div>
+
+<!-- ARTIST_EVENT_MODALS_START ──────────────────────────────────────────────────
+     아티스트 초대·이벤트 알림 상세 모달 자리. 위 달력 탭 ARTIST_EVENT_ALERTS 의
+     pill(href="#evt-…") 하나에 대해 아래 한 블록을 추가한다. 구조는 공연 모달과 같다.
+     <div class="modal" id="evt-10cm-1215">
+       <a class="backdrop" href="#close" aria-label="닫기"></a>
+       <div class="sheet">
+         <div class="sh-top">
+           <span class="chip a-10cm"><span class="d"></span>10CM</span>
+           <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+         </div>
+         <h3 class="sh-title">이벤트 이름</h3>
+         <dl class="detail"><div><dt>마감</dt><dd>2026년 12월 8일 (화) 23:59</dd></div><div><dt>응모</dt><dd>게시물 열어 댓글 응모</dd></div></dl>
+         <p class="note">참고 사항.</p>
+         <a class="cta" href="https://example.com" target="_blank" rel="noopener noreferrer">게시물 열기 ↗</a>
+       </div>
+     </div>
+────────────────────────────────────────────────────────────────────────────── -->
+<!-- ARTIST_EVENT_MODALS_END -->
 </body>
 </html>
