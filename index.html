@@ -190,7 +190,7 @@
 <div class="wrap" id="close">
   <header class="top">
     <h1>🎭 공연 · 출판 브리핑</h1>
-    <p class="sub">탭을 눌러 오가요 · 2026.12.17 기준</p>
+    <p class="sub">탭을 눌러 오가요 · 2026.12.18 기준</p>
   </header>
 
   <input class="t-radio" type="radio" name="main-tab" id="tab-cal" checked>
@@ -348,13 +348,14 @@
 <a class="ev a-ys" href="#ev-ys-radio"><span class="l1">이원석</span><span class="l2">별밤 영업합니다</span></a>
 </div>
 </div>
-<div class="cell today"><span class="num">17</span>
+<div class="cell"><span class="num">17</span>
 <div class="badges">
 <a class="ev a-ys" href="#ev-ys-yoonsang"><span class="l1">이원석</span><span class="l2">라떼를 들었다 놨다</span></a>
 </div>
 </div>
-<div class="cell"><span class="num">18</span>
+<div class="cell today"><span class="num">18</span>
 <div class="badges">
+<a class="ev a-10cm" href="#ev-10-1218-wow"><span class="l1">10CM</span><span class="l2">오늘의주우재 · 유튜브</span></a>
 <a class="ev a-10cm a-jy" href="#ev-10-1218"><span class="l1">10CM</span><span class="l2">Winter Live · 삼척</span></a>
 <a class="ev a-jr" href="#ev-jr-1218"><span class="l1">자우림</span><span class="l2">MIDNIGHT EXPRESS 서울</span></a>
 </div>
@@ -811,7 +812,7 @@
   <section class="tab-panel" id="panel-ai">
     <div class="phead">
       <h2>🤖 AI · 디자인</h2>
-      <p>인디자인·일러스트레이터·포토샵 실무 → 인쇄·제작 자동화 → AI 모델 · 2026.12.17 기준</p>
+      <p>인디자인·일러스트레이터·포토샵 실무 → 인쇄·제작 자동화 → AI 모델 · 2026.12.18 기준</p>
     </div>
 
     <!-- AI_NEWS_START ──────────────────────────────────────────────────────────
@@ -827,6 +828,15 @@
                     c-model(AI 모델) c-tool(AI 툴) c-pub c-design c-book c-award c-trend
          카드는 5~8장을 유지하고, phead 문구와 .foot 날짜도 함께 고친다.
     ──────────────────────────────────────────────────────────────────────────── -->
+
+    <article class="bcard">
+      <span class="cat c-adobe">어도비 · 생성형 AI</span>
+      <h3>포토샵·라이트룸에 ‘생성형 AI 끄기’ 설정 — 일러스트레이터·인디자인은 1월</h3>
+      <p>12월 16일(현지) 어도비가 포토샵 28.1, 라이트룸 10.1, 라이트룸 클래식 16.1에 환경설정 ‘생성형 AI 기능 사용’ 체크박스를 넣었어요. 기본값은 켜짐이고, 끄면 생성형 채우기·생성형 확장·생성형 제거·이미지 생성 등 새 그림을 지어내는 기능이 잠겨요. 생성형 쪽으로 분류된 AI 노이즈 제거·업스케일·뉴럴 필터도 꺼지고, 피사체 선택·라이트룸 마스킹·제거 도구의 비생성형 모드는 그대로 남아요.</p>
+      <p>이미지는 포토샵에서 회색으로 남아 어떤 도구가 생성형인지 눈으로 보이고, 라이트룸에서는 숨겨져요. 끄더라도 이미 파일에 붙은 C2PA(콘텐츠 자격 증명) 메타데이터는 지워지지 않고, 다른 회사 플러그인의 생성형 기능은 이 스위치로 꺼지지 않아요. 일러스트레이터·인디자인은 1월, 프리미어·애프터이펙트는 봄에 같은 설정이 들어가요. ‘생성형 AI 사용 금지’ 계약이나 공모 규정이 있는 작업은 어느 기능까지가 생성형인지 어도비 목록 기준으로 먼저 맞춰 둘 만해요.</p>
+      <a class="lnk" href="https://blog.adobe.com/en/publish/2026/12/17/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud" target="_blank" rel="noopener noreferrer">어도비 공지 보기 ↗</a>
+      <a class="lnk" href="https://design-zeroplus.tistory.com/274" target="_blank" rel="noopener noreferrer">한국어 정리 보기 ↗</a>
+    </article>
 
     <article class="bcard">
       <span class="cat c-adobe">인디자인 · 스크립트</span>
@@ -885,15 +895,9 @@
       <a class="lnk" href="https://creativepro.com/find-and-fix-repeated-text-in-indesign/" target="_blank" rel="noopener noreferrer">CreativePro 팁 보기 ↗</a>
     </article>
 
-        <article class="bcard">
-      <span class="cat c-tool">AI 에이전트 · 실무</span>
-      <h3>클로드로 포토샵 폴더 일괄 처리 스크립트 만들기 — 리사이즈·워터마크·원본 보존</h3>
-      <p>어도비 커넥터를 붙인 클로드에 “쓸 .jsx 스크립트를 만들어 줘. 로고 PNG를 고르고 폴더의 JPG를 받아 긴 변 2048px로 줄이되 작은 사진은 늘리지 말고, 오른쪽 아래에 60% 불투명도·부드러운 그림자로 로고를 넣고, 원본은 건드리지 않은 채 웹 폴더에 같은 파일명으로 sRGB 저장, 끝나면 개수와 걸린 시간을 보여 줘”처럼 사무적인 말로 시키면 스크립트 한 장을 만들어 줘요. 포토샵에서 File > Scripts > Browse로 그 .jsx를 열면 폴더 전체가 한 번에 처리돼요.</p>
-      <p>도련·재단선이 잡힌 인쇄용 원본과 웹·SNS 납품용을 같이 뽑아야 할 때, 표지 시안 여러 개에 워터마크를 입혀 보낼 때 바로 쓸 수 있어요. 코드를 몰라도 되고, 실패하면 대화로 조건만 고쳐 다시 받으면 돼요. 다만 클로드의 어도비 커넥터 자체는 어도비 서버에서 돌아가므로 내 컴퓨터 포토샵을 직접 조종하지는 않아요 — 폴더 작업은 만들어 준 스크립트를 내가 돌리는 방식이에요.</p>
-      <a class="lnk" href="https://photoshoptrainingchannel.com/use-claude-with-photoshop/" target="_blank" rel="noopener noreferrer">워크플로 정리 보기 ↗</a>
-    </article>
 
-        <p class="foot">어도비 베타·신기능은 요금제·지역에 따라 제공 범위가 달라요. 출처는 각 카드의 링크이고, 2026년 12월 16일 기준으로 확인한 내용만 담았어요. 맨 위 두 장이 12월 15일에 확인한 인디자인 ‘.aipod’ 스크립트 v1.1.9와 Claude Code + illustrator-mcp 실무 기록, 그 아래가 12월 15일 구글 Gemini Agent 배포와 12월 14일 어도비 메타 뮤즈·코파일럿 연동, 이어서 12월 9일 일러스트레이터 2027 업데이트와 클로드로 포토샵 폴더 일괄 처리 스크립트, 12월 2~7일의 인디자인 실무 스크립트·GREP 카드예요. 구글 나노 바나나 3 카드와 일러스트레이터 문자 스크립트 4종 카드는 자리를 비웠어요.</p>
+
+        <p class="foot">어도비 베타·신기능은 요금제·지역에 따라 제공 범위가 달라요. 출처는 각 카드의 링크이고, 2026년 12월 18일 기준으로 확인한 내용만 담았어요. 맨 위가 12월 16~17일 어도비 ‘생성형 AI 끄기’ 설정, 그 아래가 12월 15일 인디자인 ‘.aipod’ 스크립트 v1.1.9와 Claude Code + illustrator-mcp 실무 기록, 12월 15일 구글 Gemini Agent 배포, 12월 14일 어도비 메타 뮤즈·코파일럿 연동, 이어서 12월 9일 일러스트레이터 2027 업데이트와 12월 2~7일의 인디자인 실무 스크립트·GREP 카드예요. 구글 나노 바나나 3 카드, 일러스트레이터 문자 스크립트 4종 카드, 클로드로 포토샵 폴더 일괄 처리 카드는 자리를 비웠어요.</p>
     <!-- AI_NEWS_END -->
   </section>
 </div>
@@ -1065,6 +1069,18 @@
     <dl class="detail"><div><dt>일시</dt><dd>2026년 12월 18일 (금) 20:00</dd></div><div><dt>장소</dt><dd>올림픽공원 올림픽홀<span class="small">서울 송파구 올림픽로 424</span></dd></div><div><dt>출연</dt><dd>자우림</dd></div><div><dt>티켓</dt><dd>SR석 154,000원 · R석 143,000원 · 스탠딩 143,000원</dd></div><div><dt>관람</dt><dd>120분 · 만 8세 이상</dd></div><div><dt>예매</dt><dd>NOL 티켓 (단독판매) · 문의 1544-1555</dd></div></dl>
     <p class="note">서울 3회차 중 첫날이에요. 19일은 18:00, 20일은 17:00 시작으로 시간이 다릅니다.</p>
     <a class="cta" href="https://nol.yanolja.com/ticket/places/26001309/products/26015207" target="_blank" rel="noopener noreferrer">NOL 티켓에서 보기 ↗</a>
+  </div>
+</div><div class="modal" id="ev-10-1218-wow">
+  <a class="backdrop" href="#close" aria-label="닫기"></a>
+  <div class="sheet">
+    <div class="sh-top">
+      <span class="chip a-10cm"><span class="d"></span>10CM</span>
+      <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+    </div>
+    <h3 class="sh-title">유튜브 〈오늘의주우재〉 10CM 출연</h3>
+    <dl class="detail"><div><dt>일시</dt><dd>2026년 12월 18일 (금) 19:00 공개</dd></div><div><dt>채널</dt><dd>유튜브 〈오늘의주우재〉</dd></div><div><dt>출연</dt><dd>10CM (권정열)</dd></div></dl>
+    <p class="note">같은 날 19:30 삼척 공연이 있어 겹쳐요. 영상은 올라온 뒤에 봐도 돼요. 12월 17일 팬 계정(@yeolpis) 예고 기준이에요.</p>
+    <a class="cta" href="https://x.com/yeolpis/status/213352189723329394" target="_blank" rel="noopener noreferrer">예고 포스트 보기 ↗</a>
   </div>
 </div><div class="modal" id="ev-10-1218">
   <a class="backdrop" href="#close" aria-label="닫기"></a>
