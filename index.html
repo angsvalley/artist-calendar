@@ -184,6 +184,17 @@
   .lnk { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:#1d4ed8; }
   .foot { font-size:11.5px; color:var(--muted); margin:15px 2px 0; line-height:1.55; }
   .month-sec { scroll-margin-top:66px; }
+
+  /* 생일 · 데뷔 기념일 (연간 한눈에) */
+  .anniv-hint { font-size:12px; color:var(--muted); margin:0 0 9px; line-height:1.5; word-break:keep-all; }
+  .anniv { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  @media (max-width:600px) { .anniv { grid-template-columns:1fr; } }
+  .anniv .ev { padding:7px 10px; border-radius:10px; gap:1px; }
+  .anniv .ev .d { font-size:10.5px; font-weight:800; line-height:1.2; }
+  .anniv .ev .t { font-size:12.5px; font-weight:400; line-height:1.3; color:var(--text); word-break:keep-all; }
+  .anniv .ev .s { font-size:10.5px; font-weight:400; line-height:1.3; color:var(--muted); word-break:keep-all; }
+  .anniv .ev.is-link .t { text-decoration:underline; text-decoration-color:rgba(0,0,0,.2); text-underline-offset:2px; }
+  .anniv-foot { font-size:11.5px; color:var(--muted); margin:10px 2px 0; line-height:1.55; word-break:keep-all; }
 </style>
 </head>
 <body>
@@ -206,7 +217,7 @@
   </div>
 
   <section class="tab-panel" id="panel-cal">
-  <p class="phint">2026년 12월 – 2027년 1월 · 일정을 누르면 상세 정보가 열려요</p>
+  <p class="phint">2026년 12월 – 2027년 1월 · 일정을 누르면 상세 정보가 열려요 · 생일·데뷔 기념일은 맨 아래 ‘🎂 생일·데뷔 기념일’에 정리했어요</p>
 
   <input class="f-radio" type="radio" name="af" id="f-all" checked>
   <input class="f-radio" type="radio" name="af" id="f-10cm">
@@ -231,6 +242,7 @@
   <div class="jump">
     <a href="#m-dec">2026년 12월</a>
     <a href="#m-jan">2027년 1월</a>
+    <a href="#m-anniv">🎂 생일·데뷔</a>
     <div class="evt-slot">
       <!-- ARTIST_EVENT_ALERTS_START ─────────────────────────────────────────────
            아티스트(10CM·권정열·데이브레이크·이원석·자우림·옥상달빛·김윤주·케이윌·로맨틱펀치·배인혁·우주히피) 관련 초대권/이벤트 알림 자리.
@@ -419,6 +431,7 @@
 <div class="cell"><span class="num">30</span>
 <div class="badges">
 <a class="ev a-ys" href="#ev-ys-radio"><span class="l1">이원석</span><span class="l2">별밤 영업합니다</span></a>
+<a class="ev a-kw" href="#ev-bday-kw-1230"><span class="l1">케이윌</span><span class="l2">🎂 생일</span></a>
 </div>
 </div>
 <div class="cell"><span class="num">31</span>
@@ -502,6 +515,9 @@
 <div class="cell"><span class="num">21</span>
 </div>
 <div class="cell"><span class="num">22</span>
+<div class="badges">
+<a class="ev a-ok" href="#ev-debut-ok-0122"><span class="l1">옥상달빛</span><span class="l2">🎉 데뷔 17주년</span></a>
+</div>
 </div>
 <div class="cell sat"><span class="num">23</span>
 </div>
@@ -531,6 +547,37 @@
 <div class="cell out"></div>
 <div class="cell out"></div>
 </div></section>
+    <section class="month-sec" id="m-anniv">
+<div class="mhead"><h2>🎂 생일 · 데뷔 기념일 (1~12월 한눈에)</h2></div>
+<p class="anniv-hint">아티스트 필터를 고르면 이 목록도 함께 좁혀져요 · 날짜는 양력 기준이에요 · 2026년 12월 21일 확인</p>
+<div class="anniv">
+<a class="ev a-ok is-link" href="#ev-debut-ok-0122"><span class="d">1.22</span><span class="t">옥상달빛 🎉 데뷔</span><span class="s">2010.01.22 · 미니 1집 《옥탑라됴》 · 2027년 17주년</span></a>
+<div class="ev a-db"><span class="d">1.31</span><span class="t">김장원 (데이브레이크) 🎂 생일</span><span class="s">1978년생 · 키보드</span></div>
+<div class="ev a-jr"><span class="d">2.25</span><span class="t">김진만 (자우림) 🎂 생일</span><span class="s">1972년생 · 베이스</span></div>
+<div class="ev a-db"><span class="d">2.26</span><span class="t">김선일 (데이브레이크) 🎂 생일</span><span class="s">1975년생 · 베이스</span></div>
+<div class="ev a-10cm a-jy"><span class="d">3.1</span><span class="t">권정열 (10CM) 🎂 생일</span><span class="s">1983년생</span></div>
+<div class="ev a-kw"><span class="d">3.6</span><span class="t">케이윌 🎉 데뷔</span><span class="s">2007.03.06 · 정규 1집 《왼쪽 가슴》</span></div>
+<div class="ev a-jr"><span class="d">3.11</span><span class="t">김윤아 (자우림) 🎂 생일</span><span class="s">1974년생</span></div>
+<div class="ev a-rp"><span class="d">3.11</span><span class="t">트리키 (로맨틱펀치) 🎂 생일</span><span class="s">1982년생 · 드럼</span></div>
+<div class="ev a-10cm"><span class="d">4.22</span><span class="t">10CM 🎉 데뷔</span><span class="s">2010.04.22 · EP 1집 《10cm The First EP》</span></div>
+<div class="ev a-rp a-bi"><span class="d">6.9</span><span class="t">배인혁 (로맨틱펀치) 🎂 생일</span><span class="s">1981년생</span></div>
+<div class="ev a-ok"><span class="d">6.11</span><span class="t">박세진 (옥상달빛) 🎂 생일</span><span class="s">1984년생</span></div>
+<div class="ev a-db a-ys"><span class="d">7.10</span><span class="t">이원석 (데이브레이크) 🎂 생일</span><span class="s">1975년생</span></div>
+<div class="ev a-uh"><span class="d">7.10</span><span class="t">우주히피 🎉 데뷔</span><span class="s">2008.07.10 · 정규 1집 《우주히피 1st Album》</span></div>
+<div class="ev a-rp"><span class="d">7.16</span><span class="t">로맨틱펀치 🎉 데뷔</span><span class="s">2009.07.16 · EP 《Romantic Punch》 · 전신 워디시 2003년 결성</span></div>
+<div class="ev a-rp"><span class="d">8.10</span><span class="t">레이지 (로맨틱펀치) 🎂 생일</span><span class="s">1983년생 · 기타</span></div>
+<div class="ev a-jr"><span class="d">8.28</span><span class="t">이선규 (자우림) 🎂 생일</span><span class="s">1971년생 · 기타</span></div>
+<div class="ev a-db"><span class="d">9.18</span><span class="t">데이브레이크 🎉 데뷔</span><span class="s">2007.09.18 · 정규 1집 《Urban Life Style》</span></div>
+<div class="ev a-10cm"><span class="d">10.10</span><span class="t">10CM 🎉 텐텐절</span><span class="s">10CM 공식기념일 · 매년 10월 10일</span></div>
+<div class="ev a-db"><span class="d">10.25</span><span class="t">정유종 (데이브레이크) 🎂 생일</span><span class="s">1980년생 · 기타</span></div>
+<div class="ev a-ok a-yj"><span class="d">10.27</span><span class="t">김윤주 (옥상달빛) 🎂 생일</span><span class="s">1984년생</span></div>
+<div class="ev a-jr"><span class="d">11.20</span><span class="t">김윤아 🎉 솔로 데뷔</span><span class="s">2001.11.20 · 정규 1집 《Shadow of Your Smile》 · 〈담〉</span></div>
+<div class="ev a-rp"><span class="d">11.30</span><span class="t">콘치 (로맨틱펀치) 🎂 생일</span><span class="s">1982년생 · 기타</span></div>
+<div class="ev a-jr"><span class="d">11월</span><span class="t">자우림 🎉 데뷔</span><span class="s">1997년 · 1집 《Purple Heart》 · 날짜는 자료마다 갈려 월만 적었어요</span></div>
+<a class="ev a-kw is-link" href="#ev-bday-kw-1230"><span class="d">12.30</span><span class="t">케이윌 🎂 생일</span><span class="s">1981년생 · 본명 김형수</span></a>
+</div>
+<p class="anniv-foot">모든 날짜는 양력이고 각 아티스트 공식 프로필(멜론·벅스·위키백과·나무위키)에서 확인한 값이에요. 우주히피(한국인)는 생일이 공개된 공식 프로필이 확인되지 않아 생일은 넣지 않았어요. 자우림 데뷔일은 자료마다 달라(첫 무대 7.19 · OST 7.26 · 1집 11.01/11.22) 날짜를 정하지 않고 11월로만 적었어요. 로맨틱펀치는 멜론이 2003.12.11로 적지만 나무위키·위키백과는 워디시 시절 2004년 EP 데뷔, 로맨틱펀치 명의로는 2009.07.16 EP 데뷔로 적어요.</p>
+</section>
   </div>
   </section>
 
@@ -1556,6 +1603,32 @@
     <a class="cta" href="https://clip.imbc.com/ClipPlay/S01_485136063" target="_blank" rel="noopener noreferrer">iMBC 12/27 예고 보기 ↗</a>
     <a class="cta" href="https://www.sportschosun.com/entertainment/2026-12-21/202612210100119060009104" target="_blank" rel="noopener noreferrer">스포츠조선 예고 기사 보기 ↗</a>
     <a class="cta" href="https://programs.sbs.co.kr/enter/woori/main" target="_blank" rel="noopener noreferrer">미운 우리 새끼 공식 페이지 ↗</a>
+  </div>
+</div>
+<div class="modal" id="ev-bday-kw-1230">
+  <a class="backdrop" href="#close" aria-label="닫기"></a>
+  <div class="sheet">
+    <div class="sh-top">
+      <span class="chip a-kw"><span class="d"></span>케이윌</span>
+      <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+    </div>
+    <h3 class="sh-title">🎂 케이윌 (김형수) 생일 — 12월 30일</h3>
+    <dl class="detail"><div><dt>날짜</dt><dd>매년 12월 30일 · 1981년생<span class="small">양력</span></dd></div><div><dt>데뷔</dt><dd>2007년 3월 6일 · 정규 1집 《왼쪽 가슴》<span class="small">데뷔곡 〈왼쪽 가슴〉</span></dd></div><div><dt>소속</dt><dd>스타쉽 엔터테인먼트</dd></div></dl>
+    <p class="note">1981년 12월 30일생으로 멜론·위키백과·벅스 프로필이 모두 같아요. 2007년 3월 6일 정규 1집 《왼쪽 가슴》으로 데뷔했어요.</p>
+    <a class="cta" href="https://www.melon.com/artist/detail.htm?artistId=175139" target="_blank" rel="noopener noreferrer">멜론 아티스트 채널 ↗</a>
+  </div>
+</div>
+<div class="modal" id="ev-debut-ok-0122">
+  <a class="backdrop" href="#close" aria-label="닫기"></a>
+  <div class="sheet">
+    <div class="sh-top">
+      <span class="chip a-ok"><span class="d"></span>옥상달빛</span>
+      <a class="xbtn" href="#close" aria-label="닫기">✕</a>
+    </div>
+    <h3 class="sh-title">🎉 옥상달빛 데뷔 17주년 — 2010년 1월 22일</h3>
+    <dl class="detail"><div><dt>날짜</dt><dd>2027년 1월 22일 (금)<span class="small">2010년 1월 22일 데뷔 이후 17년</span></dd></div><div><dt>데뷔 음반</dt><dd>미니 1집 《옥탑라됴》<span class="small">데뷔곡 〈옥상달빛〉 · 드라마 《파스타》 OST</span></dd></div><div><dt>멤버</dt><dd>김윤주 (1984.10.27) · 박세진 (1984.06.11)</dd></div></dl>
+    <p class="note">2010년 1월 22일 미니 1집 《옥탑라됴》를 내며 데뷔했어요. 멜론·나무위키·위키백과가 같은 날짜를 적어요. 2027년 1월 22일은 금요일이에요.</p>
+    <a class="cta" href="https://www.melon.com/artist/detail.htm?artistId=452902" target="_blank" rel="noopener noreferrer">멜론 아티스트 채널 ↗</a>
   </div>
 </div>
 <!-- ARTIST_EVENT_MODALS_END -->
